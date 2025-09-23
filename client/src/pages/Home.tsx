@@ -21,8 +21,29 @@ export default function Home() {
   };
 
   const handleSignupSubmit = async (data: { name: string; email: string }) => {
-    console.log('Beta signup submitted:', data);
-    // TODO: In real app, this would make an API call to submit the email to info@aside.actor
+    try {
+      const response = await fetch('/api/beta-signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        console.log('Beta signup successful:', result.message);
+        setIsModalOpen(false);
+        // TODO: Show success toast
+      } else {
+        console.error('Beta signup failed:', result.message);
+        // TODO: Show error toast
+      }
+    } catch (error) {
+      console.error('Beta signup error:', error);
+      // TODO: Show error toast
+    }
   };
 
   return (

@@ -17,7 +17,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { name, email } = BetaSignupSchema.parse(req.body);
 
       // Create Gmail SMTP transporter
-      const transporter = nodemailer.createTransporter({
+      const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
           user: process.env.GMAIL_USER,
