@@ -18,9 +18,9 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       style={{
         pointerEvents: 'none'
       }}
-      initial={{ opacity: 0, y: '100%' }}
+      initial={{ opacity: 0, y: '-100%' }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: '100%' }}
+      exit={{ opacity: 0, y: '-100%' }}
       transition={{ 
         type: "spring",
         stiffness: 100,
