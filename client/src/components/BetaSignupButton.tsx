@@ -18,11 +18,14 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       style={{
         pointerEvents: 'none'
       }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0, y: '100%' }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: '100%' }}
       transition={{ 
-        duration: 0.6 
+        type: "spring",
+        stiffness: 100,
+        damping: 20,
+        duration: 0.8
       }}
     >
       {/* Full bleed background SVG */}
