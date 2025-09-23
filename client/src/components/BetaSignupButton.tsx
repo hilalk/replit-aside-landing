@@ -10,6 +10,9 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
   return (
     <motion.div
       className="fixed inset-0 flex flex-col items-center justify-center z-50"
+      style={{
+        pointerEvents: isVisible ? 'auto' : 'none'
+      }}
       initial={{ y: 100, opacity: 0 }}
       animate={{ 
         y: isVisible ? 0 : 100, 
