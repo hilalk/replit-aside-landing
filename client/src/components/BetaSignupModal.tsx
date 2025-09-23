@@ -97,7 +97,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                       id="name"
                       type="text"
                       placeholder="Enter your name"
-                      className="mt-1 bg-transparent border-[#1A2071] focus:border-[#1A2071] focus:ring-[#1A2071]"
+                      className="mt-1 bg-transparent border-[#1A2071] focus:border-[#1A2071] focus:ring-[#1A2071] placeholder:text-[#1A2071]"
                       style={{ fontFamily: 'Avenir, sans-serif' }}
                       data-testid="input-name"
                       {...register('name', { required: 'Name is required' })}
@@ -117,7 +117,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                       id="email"
                       type="email"
                       placeholder="Enter your email"
-                      className="mt-1 bg-transparent border-[#1A2071] focus:border-[#1A2071] focus:ring-[#1A2071]"
+                      className="mt-1 bg-transparent border-[#1A2071] focus:border-[#1A2071] focus:ring-[#1A2071] placeholder:text-[#1A2071]"
                       style={{ fontFamily: 'Avenir, sans-serif' }}
                       data-testid="input-email"
                       {...register('email', { 
