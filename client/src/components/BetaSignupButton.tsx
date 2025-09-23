@@ -61,7 +61,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
         }}
         data-testid="button-beta-signup"
       >
-        Sign up for beta
+        Sign Up for Beta
       </Button>
     </motion.div>
   );
