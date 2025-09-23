@@ -71,7 +71,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
             {/* Close button */}
             <button
               onClick={handleClose}
-              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+              className="absolute top-4 right-4 text-[#1A2071] hover:text-[#1A2071]/80"
               data-testid="button-close-modal"
             >
               <X className="w-5 h-5" />
