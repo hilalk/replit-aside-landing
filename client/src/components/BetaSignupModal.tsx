@@ -21,18 +21,29 @@ interface FormData {
 
 export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignupModalProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [agreeToTerms, setAgreeToTerms] = useState(false);
   
   const { register, handleSubmit, reset, formState: { errors, isValid } } = useForm<FormData>({
-    mode: 'onChange'
+    mode: 'onChange',
+    defaultValues: {
+      name: '',
+      email: ''
+    }
   });
 
+  const canSubmit = isValid && agreeToTerms;
+
   const handleFormSubmit = (data: FormData) => {
+    if (!agreeToTerms) {
+      return; // Don't submit if terms not agreed
+    }
     onSubmit(data);
     setIsSubmitted(true);
   };
 
   const handleClose = () => {
     setIsSubmitted(false);
+    setAgreeToTerms(false);
     reset();
     onClose();
   };
@@ -47,7 +58,6 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={handleClose}
             data-testid="modal-backdrop"
           />
           
@@ -131,9 +141,10 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                   <div className="flex items-start space-x-2">
                     <Checkbox
                       id="agreeToTerms"
+                      checked={agreeToTerms}
+                      onCheckedChange={(checked) => setAgreeToTerms(checked === true)}
                       className="mt-1 border-[#1A2071] data-[state=checked]:bg-[#1A2071] data-[state=checked]:border-[#1A2071]"
                       data-testid="checkbox-terms"
-                      {...register('agreeToTerms', { required: 'You must agree to the terms' })}
                     />
                     <Label htmlFor="agreeToTerms" className="text-sm text-[#1A2071] leading-5" style={{ fontFamily: 'Avenir, sans-serif' }}>
                       I agree to{' '}
@@ -148,15 +159,15 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                       </a>
                     </Label>
                   </div>
-                  {errors.agreeToTerms && (
+                  {!agreeToTerms && isValid && (
                     <p className="text-red-500 text-sm" data-testid="error-terms">
-                      {errors.agreeToTerms.message}
+                      You must agree to the terms
                     </p>
                   )}
 
                   <Button
                     type="submit"
-                    disabled={!isValid}
+                    disabled={!canSubmit}
                     className="w-full bg-[#1A2071] text-white hover:bg-[#1A2071]/90 disabled:opacity-50"
                     style={{
                       fontFamily: 'Avenir, sans-serif',

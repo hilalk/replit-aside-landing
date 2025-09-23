@@ -34,8 +34,7 @@ export default function Home() {
 
       if (result.success) {
         console.log('Beta signup successful:', result.message);
-        setIsModalOpen(false);
-        // TODO: Show success toast
+        // Modal will show thank you screen and stay open until user closes it
       } else {
         console.error('Beta signup failed:', result.message);
         // TODO: Show error toast
