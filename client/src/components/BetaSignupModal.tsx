@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { X } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 
@@ -15,6 +16,7 @@ interface BetaSignupModalProps {
 interface FormData {
   name: string;
   email: string;
+  agreeToTerms: boolean;
 }
 
 export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignupModalProps) {
@@ -58,7 +60,8 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
           
           {/* Modal */}
           <motion.div
-            className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg p-8 w-full max-w-md z-50 shadow-2xl"
+            className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-lg p-8 w-full max-w-md z-50 shadow-2xl"
+            style={{ backgroundColor: '#CACEFF' }}
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
@@ -80,7 +83,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                   <h2 className="text-2xl font-semibold text-[#1A2071] mb-2" style={{ fontFamily: 'Avenir, sans-serif' }}>
                     Join Aside Beta
                   </h2>
-                  <p className="text-gray-600" style={{ fontFamily: 'Avenir, sans-serif' }}>
+                  <p className="text-[#1A2071]" style={{ fontFamily: 'Avenir, sans-serif' }}>
                     Be the first to experience Aside
                   </p>
                 </div>
@@ -94,7 +97,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                       id="name"
                       type="text"
                       placeholder="Enter your name"
-                      className="mt-1"
+                      className="mt-1 bg-transparent border-[#1A2071] focus:border-[#1A2071] focus:ring-[#1A2071]"
                       style={{ fontFamily: 'Avenir, sans-serif' }}
                       data-testid="input-name"
                       {...register('name', { required: 'Name is required' })}
@@ -114,7 +117,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                       id="email"
                       type="email"
                       placeholder="Enter your email"
-                      className="mt-1"
+                      className="mt-1 bg-transparent border-[#1A2071] focus:border-[#1A2071] focus:ring-[#1A2071]"
                       style={{ fontFamily: 'Avenir, sans-serif' }}
                       data-testid="input-email"
                       {...register('email', { 
@@ -131,6 +134,32 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                       </p>
                     )}
                   </div>
+
+                  <div className="flex items-start space-x-2">
+                    <Checkbox
+                      id="agreeToTerms"
+                      className="mt-1 border-[#1A2071] data-[state=checked]:bg-[#1A2071] data-[state=checked]:border-[#1A2071]"
+                      data-testid="checkbox-terms"
+                      {...register('agreeToTerms', { required: 'You must agree to the terms' })}
+                    />
+                    <Label htmlFor="agreeToTerms" className="text-sm text-[#1A2071] leading-5" style={{ fontFamily: 'Avenir, sans-serif' }}>
+                      I agree to{' '}
+                      <a 
+                        href="/terms" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="underline hover:text-[#1A2071]/80"
+                        data-testid="link-terms"
+                      >
+                        terms
+                      </a>
+                    </Label>
+                  </div>
+                  {errors.agreeToTerms && (
+                    <p className="text-red-500 text-sm" data-testid="error-terms">
+                      {errors.agreeToTerms.message}
+                    </p>
+                  )}
 
                   <Button
                     type="submit"
