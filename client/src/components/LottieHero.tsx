@@ -9,6 +9,7 @@ interface LottieHeroProps {
 
 export default function LottieHero({ onAnimationComplete, onAnimationReset }: LottieHeroProps) {
   const lottieRef = useRef<any>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [animationCompleted, setAnimationCompleted] = useState(false);
   const [animationData, setAnimationData] = useState<any>(null);
@@ -46,6 +47,10 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
   }, [animationData]);
 
   useEffect(() => {
+    if (!heroRef.current) return;
+
+    const heroElement = heroRef.current;
+
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault(); // Prevent actual scrolling
 
@@ -81,9 +86,6 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
         }
       }
     };
-
-    // Add wheel event listener to prevent scrolling and control animation
-    window.addEventListener("wheel", handleWheel, { passive: false });
 
     // Also add touch events for mobile
     let touchStartY = 0;
@@ -124,18 +126,21 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
       touchStartY = touchY;
     };
 
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    // Add event listeners to the hero element instead of window
+    heroElement.addEventListener("wheel", handleWheel, { passive: false });
+    heroElement.addEventListener("touchstart", handleTouchStart, { passive: true });
+    heroElement.addEventListener("touchmove", handleTouchMove, { passive: false });
 
     return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
+      heroElement.removeEventListener("wheel", handleWheel);
+      heroElement.removeEventListener("touchstart", handleTouchStart);
+      heroElement.removeEventListener("touchmove", handleTouchMove);
     };
   }, [animationCompleted, onAnimationComplete, onAnimationReset]);
 
   return (
     <motion.div
+      ref={heroRef}
       className="fixed inset-0 flex justify-center items-center w-full h-full z-0"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

@@ -11,7 +11,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
     <motion.div
       className="fixed inset-0 flex flex-col items-center justify-center z-50"
       style={{
-        pointerEvents: isVisible ? 'auto' : 'none'
+        pointerEvents: 'none'
       }}
       initial={{ y: 100, opacity: 0 }}
       animate={{ 
@@ -25,7 +25,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
         duration: 0.6 
       }}
     >
-      <div className="text-center mb-8 max-w-md px-6">
+      <div className="text-center mb-8 max-w-md px-6" style={{ pointerEvents: 'auto' }}>
         <p 
           className="text-white text-lg leading-relaxed"
           style={{
@@ -56,7 +56,8 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
           display: 'inline-flex',
           flexDirection: 'column' as const,
           justifyContent: 'center',
-          alignItems: 'center'
+          alignItems: 'center',
+          pointerEvents: 'auto'
         }}
         data-testid="button-beta-signup"
       >
