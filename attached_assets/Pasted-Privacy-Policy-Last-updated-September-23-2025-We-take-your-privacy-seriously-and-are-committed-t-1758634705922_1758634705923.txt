@@ -1,0 +1,114 @@
+Privacy Policy
+
+Last updated: September 23, 2025
+
+We take your privacy seriously and are committed to protecting your personal information and creative content. This policy explains what data we collect, how it is used, and your rights in controlling that information.
+
+1. Information We Collect
+
+Account & Identity
+
+When you sign in with Google or Apple, we collect your name, email address, and authentication tokens to create and manage your account.
+
+Tokens are stored securely on your device and in our account system to link your identity across sessions.
+
+User Content (Scripts)
+
+Scripts you upload (PDFs, images, or text) are stored securely to deliver analysis and rehearsal features.
+
+Portions of your script may be processed by our AI providers to generate insights and acting tools.
+
+Analysis results and transcripts are stored in your account until you delete them.
+
+Audio & Video (Self-Tapes)
+
+Self-tape recordings use your device camera and microphone. Recordings are saved to your device’s photo library by default.
+
+We may store metadata (like project title or scene name) to help organize your work.
+
+Recordings remain local unless you choose to share them.
+
+Speech Recognition (STT)
+
+When you use voice features, your microphone audio may be transmitted securely to a third-party speech recognition provider to generate transcripts in real time.
+
+Audio is processed only to deliver the requested feature and is not retained afterward.
+
+Text-to-Speech (TTS)
+
+Non-user dialogue is generated through third-party voice services.
+
+Short excerpts of script text are transmitted securely to generate audio, which may be cached locally or stored in secure storage for reuse.
+
+Permissions & Local Data
+
+The app may request access to your camera, microphone, photo library, and file system to support self-taping, saving files, and playback features.
+
+Cached audio and self-tape recordings remain on your device until you delete them.
+
+2. How We Use Your Information
+
+Core Service: To analyze scripts, generate AI insights, provide scene partner voices, and support self-taping features.
+
+Account Management: To link your scripts and analyses to your account.
+
+Audio Features: To generate real-time transcripts and voice playback during rehearsals or recordings.
+
+3. Third-Party Services
+
+We work with trusted third-party providers to deliver essential functionality, including:
+
+Authentication and secure account management
+
+Cloud storage and database hosting
+
+AI services for script analysis and voice generation
+
+Speech recognition and transcription services
+
+These providers process your data only as needed to deliver the requested features, and in line with their own published privacy policies.
+
+4. Data Storage and Security
+
+Storage: Scripts, analyses, transcripts, and AI responses are stored securely in our cloud database.
+
+Access Controls: Your data is linked to your account ID, and you can only access your own content.
+
+Retention: Data is kept until you delete it or request full account deletion.
+
+Device Storage: Self-tapes and cached audio remain local on your device unless you remove them.
+
+5. What We Don’t Do
+
+We never sell or rent your data.
+
+We don’t use your scripts to train AI models.
+
+We don’t track your browsing activity outside the app.
+
+6. Your Rights and Control
+
+Access: You can view your uploaded scripts and analyses in your account.
+
+Deletion: You may delete scripts, analyses, or recordings at any time through the app.
+
+Data Export: You may request a copy of your data (JSON/CSV) by contacting us.
+
+Full Account Deletion: You can request permanent deletion of your account and associated data. We will confirm deletion within 30 days.
+
+7. Compliance
+
+GDPR/CCPA: We support rights of access, deletion, and portability.
+
+COPPA: Our app is not intended for children under 13.
+
+Security: We enforce authentication and input validation on all data access and review logs to prevent accidental retention of sensitive data.
+
+8. Changes to This Policy
+
+We may update this Privacy Policy as our app evolves. Any significant changes will be communicated through the app, and the “last updated” date will be revised.
+
+9. Contact Us
+
+If you have questions about this policy or your data, please contact us at:
+📩 info@aside.actor
