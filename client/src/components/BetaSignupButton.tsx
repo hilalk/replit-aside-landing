@@ -9,7 +9,7 @@ interface BetaSignupButtonProps {
 export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButtonProps) {
   return (
     <motion.div
-      className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50"
+      className="fixed inset-0 flex flex-col items-center justify-center z-50"
       initial={{ y: 100, opacity: 0 }}
       animate={{ 
         y: isVisible ? 0 : 100, 
@@ -22,6 +22,23 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
         duration: 0.6 
       }}
     >
+      <div className="text-center mb-8 max-w-md px-6">
+        <p 
+          className="text-white text-lg leading-relaxed"
+          style={{
+            fontFamily: 'Avenir, sans-serif',
+            fontSize: '18px',
+            fontWeight: 400,
+            lineHeight: '28px',
+            letterSpacing: '-0.43px',
+            fontFeatureSettings: "'liga' off, 'clig' off"
+          }}
+          data-testid="text-beta-description"
+        >
+          Sign up today to join the Aside beta. You'll get free, early access to all features, and help shape the app with your feedback before the official launch.
+        </p>
+      </div>
+      
       <Button
         onClick={onClick}
         className="px-8 py-6 text-lg font-medium rounded-full bg-white text-[#1A2071] hover:scale-105 transform transition-transform duration-200 border-0 shadow-lg"
