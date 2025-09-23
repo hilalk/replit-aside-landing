@@ -62,15 +62,16 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
           />
           
           {/* Modal */}
-          <motion.div
-            className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-lg p-8 w-full max-w-md z-50 shadow-2xl"
-            style={{ backgroundColor: '#CACEFF' }}
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            data-testid="beta-signup-modal"
-          >
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              className="rounded-lg p-8 w-full max-w-md shadow-2xl relative"
+              style={{ backgroundColor: '#CACEFF' }}
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 20 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              data-testid="beta-signup-modal"
+            >
             {/* Close button */}
             <button
               onClick={handleClose}
@@ -204,7 +205,8 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                 </p>
               </div>
             )}
-          </motion.div>
+            </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>
