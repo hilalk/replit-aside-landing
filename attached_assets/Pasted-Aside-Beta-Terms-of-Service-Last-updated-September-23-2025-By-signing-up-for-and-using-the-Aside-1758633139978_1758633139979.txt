@@ -1,0 +1,76 @@
+Aside Beta Terms of Service
+
+Last updated: September 23, 2025
+
+By signing up for and using the Aside beta (the “Service”), you agree to these terms. If you do not agree, please do not use the Service.
+
+1. Beta Disclaimer
+
+Aside is currently offered as a beta version. Features may change, performance may vary, and data loss or service interruptions may occur. By using the Service, you acknowledge and accept these risks.
+
+2. Service Description
+
+During the beta, Aside provides:
+
+AI-powered script analysis (character breakdowns, scene context, coaching insights).
+
+Voice playback of non-user dialogue using text-to-speech.
+
+Real-time speech recognition and transcription for rehearsal and “Read for Me.”
+
+Self-tape recording using your device’s camera and microphone.
+
+File Support: You may upload scripts in PDF, image (JPG, PNG), or text format.
+Account: Sign-in is available with Google or Apple.
+
+3. Acceptable Use Policy
+
+Do not upload copyrighted material you do not have rights to, illegal content, or offensive material.
+
+The Service is intended for acting preparation, audition work, and educational use only.
+
+Attempts to exploit vulnerabilities, misuse features, or access other users’ data may result in suspension.
+
+4. Security and Data Protection
+
+We use authentication, file validation, and other measures to protect your account and data.
+
+Uploaded scripts and recordings are tied only to your authenticated account.
+
+See our Privacy Policy
+ for details on data handling and your rights.
+
+5. Intellectual Property
+
+Your Content: You retain full rights to your scripts and recordings.
+
+AI-Generated Content: Analyses and insights are licensed for your personal and professional acting use. Redistribution or resale requires permission.
+
+Platform Technology: The app, algorithms, and methods remain proprietary to Aside.
+
+6. Service Availability
+
+We aim for reliable service but cannot guarantee uninterrupted access during the beta. Features may be added, removed, or changed without notice.
+
+7. Disclaimers and Limitations
+
+Analyses are creative interpretations and educational tools, not guaranteed outcomes.
+
+Aside is provided “as is” during the beta, without warranties of any kind.
+
+Our liability is limited to the fullest extent permitted by law.
+
+8. Termination
+
+By You: You may stop using the beta at any time.
+
+By Us: We may suspend or end beta access for misuse, technical reasons, or at our discretion.
+
+9. Governing Law
+
+These Terms are governed by the laws of New York, USA, without regard to conflict of law rules.
+
+10. Contact
+
+For support or questions, reach us at:
+📩 info@aside.actor
