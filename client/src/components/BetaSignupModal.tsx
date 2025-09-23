@@ -181,7 +181,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
               </>
             ) : (
               <div className="text-center py-4">
-                <div className="text-green-600 mb-4">
+                <div className="text-[#1DC2EA] mb-4">
                   <svg className="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
@@ -189,10 +189,10 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                 <h3 className="text-xl font-semibold text-[#1A2071] mb-2" style={{ fontFamily: 'Avenir, sans-serif' }}>
                   Thank you!
                 </h3>
-                <p className="text-gray-600 mb-2" style={{ fontFamily: 'Avenir, sans-serif' }}>
+                <p className="text-[#1A2071] mb-2" style={{ fontFamily: 'Avenir, sans-serif' }}>
                   You will receive an email about beta access shortly.
                 </p>
-                <p className="text-sm text-gray-500" style={{ fontFamily: 'Avenir, sans-serif' }}>
+                <p className="text-sm text-[#1A2071]" style={{ fontFamily: 'Avenir, sans-serif' }}>
                   If you don't receive it, contact{' '}
                   <a href="mailto:info@aside.actor" className="text-[#1A2071] underline">
                     info@aside.actor
