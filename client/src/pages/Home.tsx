@@ -12,6 +12,10 @@ export default function Home() {
     setShowSignupButton(true);
   };
 
+  const handleAnimationReset = () => {
+    setShowSignupButton(false);
+  };
+
   const handleSignupClick = () => {
     setIsModalOpen(true);
   };
@@ -24,7 +28,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#1A2071] text-white overflow-hidden">
       {/* Full Screen Sticky Lottie */}
-      <LottieHero onAnimationComplete={handleAnimationComplete} />
+      <LottieHero 
+        onAnimationComplete={handleAnimationComplete} 
+        onAnimationReset={handleAnimationReset}
+      />
 
       {/* Beta Signup Button */}
       <BetaSignupButton 

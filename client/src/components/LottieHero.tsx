@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 
 interface LottieHeroProps {
   onAnimationComplete?: () => void;
+  onAnimationReset?: () => void;
 }
 
-export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
+export default function LottieHero({ onAnimationComplete, onAnimationReset }: LottieHeroProps) {
   const lottieRef = useRef<any>(null);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [animationCompleted, setAnimationCompleted] = useState(false);
@@ -76,6 +77,7 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
         // Reset completion state if user scrolls back to earlier frames
         else if (newFrame < totalFrames - 20 && animationCompleted) {
           setAnimationCompleted(false);
+          onAnimationReset?.();
         }
       }
     };
@@ -115,6 +117,7 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
         // Reset completion state if user scrolls back to earlier frames
         else if (newFrame < totalFrames - 20 && animationCompleted) {
           setAnimationCompleted(false);
+          onAnimationReset?.();
         }
       }
 
@@ -129,7 +132,7 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchmove", handleTouchMove);
     };
-  }, [animationCompleted, onAnimationComplete]);
+  }, [animationCompleted, onAnimationComplete, onAnimationReset]);
 
   return (
     <motion.div
