@@ -21,15 +21,27 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
       .catch(error => console.error('Error loading animation:', error));
   }, []);
 
-  // Auto-play to 6th second on load
+  // Auto-play to 6th second when animation is ready
   useEffect(() => {
-    if (animationData && lottieRef.current && lottieRef.current.animationItem) {
-      const animationItem = lottieRef.current.animationItem;
-      const frameRate = animationItem.frameRate || 30;
-      const targetFrame = frameRate * 6; // 6 seconds
+    if (animationData && lottieRef.current) {
+      // Wait a bit for the Lottie to fully initialize
+      const timer = setTimeout(() => {
+        if (lottieRef.current && lottieRef.current.animationItem) {
+          const animationItem = lottieRef.current.animationItem;
+          
+          // Start auto-playing from beginning
+          animationItem.goToAndPlay(0);
+          
+          // Stop at 6th second (6000ms)
+          setTimeout(() => {
+            if (lottieRef.current && lottieRef.current.animationItem) {
+              lottieRef.current.animationItem.pause();
+            }
+          }, 6000);
+        }
+      }, 100); // Small delay to ensure Lottie is initialized
       
-      // Play animation to 6th second
-      animationItem.goToAndStop(targetFrame, true);
+      return () => clearTimeout(timer);
     }
   }, [animationData]);
 
