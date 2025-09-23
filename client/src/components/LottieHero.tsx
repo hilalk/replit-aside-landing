@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Lottie from "lottie-react";
 import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 interface LottieHeroProps {
   onAnimationComplete?: () => void;
@@ -13,6 +14,8 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
   const [lastScrollY, setLastScrollY] = useState(0);
   const [animationCompleted, setAnimationCompleted] = useState(false);
   const [animationData, setAnimationData] = useState<any>(null);
+  const [showScrollArrow, setShowScrollArrow] = useState(false);
+  const [autoPlayFinished, setAutoPlayFinished] = useState(false);
 
   // Load animation data
   useEffect(() => {
@@ -22,7 +25,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
       .catch((error) => console.error("Error loading animation:", error));
   }, []);
 
-  // Auto-play to 6th second when animation is ready
+  // Auto-play to 9th second when animation is ready
   useEffect(() => {
     if (animationData && lottieRef.current) {
       // Wait a bit for the Lottie to fully initialize
@@ -37,6 +40,8 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
           setTimeout(() => {
             if (lottieRef.current && lottieRef.current.animationItem) {
               lottieRef.current.animationItem.pause();
+              setAutoPlayFinished(true);
+              setShowScrollArrow(true);
             }
           }, 9000);
         }
@@ -73,6 +78,11 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
         );
 
         lottieRef.current.goToAndStop(newFrame, true);
+
+        // Hide scroll arrow when user starts scrolling
+        if (showScrollArrow) {
+          setShowScrollArrow(false);
+        }
 
         // Check if animation is complete (near the end)
         if (newFrame >= totalFrames - 5 && !animationCompleted) {
@@ -112,6 +122,11 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
 
         lottieRef.current.goToAndStop(newFrame, true);
 
+        // Hide scroll arrow when user starts scrolling
+        if (showScrollArrow) {
+          setShowScrollArrow(false);
+        }
+
         if (newFrame >= totalFrames - 5 && !animationCompleted) {
           setAnimationCompleted(true);
           onAnimationComplete?.();
@@ -136,7 +151,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
       heroElement.removeEventListener("touchstart", handleTouchStart);
       heroElement.removeEventListener("touchmove", handleTouchMove);
     };
-  }, [animationCompleted, onAnimationComplete, onAnimationReset]);
+  }, [animationCompleted, onAnimationComplete, onAnimationReset, showScrollArrow]);
 
   return (
     <motion.div
@@ -165,6 +180,48 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
           </div>
         )}
       </div>
+      
+      {/* Bouncy Scroll Arrow */}
+      {showScrollArrow && (
+        <motion.div
+          className="absolute bottom-20 left-1/2 transform -translate-x-1/2 z-10"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ 
+            opacity: 1, 
+            y: [0, -10, 0],
+          }}
+          exit={{ opacity: 0, y: 10 }}
+          transition={{
+            opacity: { duration: 0.5 },
+            y: {
+              duration: 2,
+              repeat: Infinity,
+              repeatType: "reverse",
+              ease: "easeInOut"
+            }
+          }}
+        >
+          <div className="flex flex-col items-center text-white">
+            <p 
+              className="text-sm mb-2 text-center"
+              style={{
+                fontFamily: 'Avenir, sans-serif',
+                fontSize: '14px',
+                fontWeight: 400,
+                lineHeight: '18px',
+                letterSpacing: '-0.43px',
+                fontFeatureSettings: "'liga' off, 'clig' off"
+              }}
+            >
+              Scroll to explore
+            </p>
+            <ChevronDown 
+              className="w-6 h-6 text-white" 
+              strokeWidth={2}
+            />
+          </div>
+        </motion.div>
+      )}
     </motion.div>
   );
 }
