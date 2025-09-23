@@ -17,9 +17,16 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
   const [showScrollArrow, setShowScrollArrow] = useState(false);
   const [autoPlayFinished, setAutoPlayFinished] = useState(false);
 
-  // Load animation data
+  // Detect if mobile device
+  const isMobile = () => {
+    return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  };
+
+  // Load animation data - mobile or desktop version
   useEffect(() => {
-    fetch("/lottie-animation.json")
+    const animationFile = isMobile() ? "/lottie-animation-mobile.json" : "/lottie-animation.json";
+    
+    fetch(animationFile)
       .then((response) => response.json())
       .then((data) => setAnimationData(data))
       .catch((error) => console.error("Error loading animation:", error));
