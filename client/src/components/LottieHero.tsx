@@ -21,6 +21,18 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
       .catch(error => console.error('Error loading animation:', error));
   }, []);
 
+  // Auto-play to 6th second on load
+  useEffect(() => {
+    if (animationData && lottieRef.current && lottieRef.current.animationItem) {
+      const animationItem = lottieRef.current.animationItem;
+      const frameRate = animationItem.frameRate || 30;
+      const targetFrame = frameRate * 6; // 6 seconds
+      
+      // Play animation to 6th second
+      animationItem.goToAndStop(targetFrame, true);
+    }
+  }, [animationData]);
+
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault(); // Prevent actual scrolling
