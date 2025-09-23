@@ -44,7 +44,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       
       <Button
         onClick={onClick}
-        className="px-8 py-6 text-lg font-medium rounded-full bg-white text-[#1A2071] hover:scale-105 transform transition-transform duration-200 border-0 shadow-lg"
+        className="px-5 py-4 text-lg font-medium rounded-full bg-white text-[#1A2071] hover:scale-105 transform transition-transform duration-200 border-0 shadow-lg"
         style={{
           fontFamily: 'Avenir, sans-serif',
           fontSize: '14px',
