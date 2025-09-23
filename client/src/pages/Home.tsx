@@ -67,7 +67,7 @@ export default function Home() {
       />
 
       {/* Footer */}
-      <div className="fixed bottom-0 left-0 right-0 z-10">
+      <div className="fixed bottom-0 left-0 right-0 z-[60]">
         <Footer />
       </div>
     </div>

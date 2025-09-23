@@ -1,10 +1,11 @@
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
+import Footer from "@/components/Footer";
 
 export default function Privacy() {
   return (
     <div className="min-h-screen bg-[#1A2071] text-white">
-      <div className="container mx-auto px-6 py-8 max-w-4xl">
+      <div className="container mx-auto px-6 py-8 pb-24 max-w-4xl">
         {/* Back to Home Button */}
         <Link href="/">
           <button className="mb-8 flex items-center text-white hover:text-gray-200 transition-colors" data-testid="link-back-home">
@@ -133,6 +134,11 @@ export default function Privacy() {
             📩 <a href="mailto:info@aside.actor" className="text-blue-300 hover:text-blue-200">info@aside.actor</a>
           </p>
         </div>
+      </div>
+
+      {/* Footer */}
+      <div className="fixed bottom-0 left-0 right-0 z-10">
+        <Footer />
       </div>
     </div>
   );
