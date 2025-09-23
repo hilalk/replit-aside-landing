@@ -29,13 +29,6 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
   const handleFormSubmit = (data: FormData) => {
     onSubmit(data);
     setIsSubmitted(true);
-    
-    // Reset form and close modal after showing success message
-    setTimeout(() => {
-      setIsSubmitted(false);
-      reset();
-      onClose();
-    }, 3000);
   };
 
   const handleClose = () => {
