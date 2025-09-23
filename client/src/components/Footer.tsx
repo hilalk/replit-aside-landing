@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'wouter';
 
 export default function Footer() {
   const footerLinks = [
@@ -20,7 +21,7 @@ export default function Footer() {
           {/* Footer Links */}
           <nav className="flex flex-wrap justify-center md:justify-start gap-6">
             {footerLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 className="text-white hover:text-white/80 transition-colors duration-200"
@@ -35,7 +36,7 @@ export default function Footer() {
                 data-testid={`link-${link.name.toLowerCase()}`}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </nav>
 
