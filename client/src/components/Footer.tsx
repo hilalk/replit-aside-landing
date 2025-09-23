@@ -3,10 +3,8 @@ import { Link } from 'wouter';
 
 export default function Footer() {
   const footerLinks = [
-    { name: 'Refunds', href: '/refunds' },
     { name: 'Privacy', href: '/privacy' },
-    { name: 'Terms', href: '/terms' },
-    { name: 'Support', href: '/support' }
+    { name: 'Terms', href: '/terms' }
   ];
 
   return (
