@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import ComingSoonSvg from '@assets/Coming soon.svg';
 
 interface BetaSignupButtonProps {
   isVisible: boolean;
@@ -26,6 +27,17 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       }}
     >
       <div className="text-center mb-8 max-w-md px-6" style={{ pointerEvents: 'auto' }}>
+        <img 
+          src={ComingSoonSvg} 
+          alt="Coming Soon" 
+          className="mx-auto mb-6"
+          style={{
+            display: 'block',
+            maxWidth: '100%',
+            height: 'auto'
+          }}
+          data-testid="img-coming-soon"
+        />
         <p 
           className="text-white text-lg leading-relaxed"
           style={{
