@@ -31,12 +31,12 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
           // Start auto-playing from beginning
           animationItem.goToAndPlay(0);
 
-          // Stop at 3rd second (3000ms)
+          // Stop at 6th second (6000ms)
           setTimeout(() => {
             if (lottieRef.current && lottieRef.current.animationItem) {
               lottieRef.current.animationItem.pause();
             }
-          }, 3000);
+          }, 6000);
         }
       }, 100); // Small delay to ensure Lottie is initialized
 
@@ -73,6 +73,10 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
           setAnimationCompleted(true);
           onAnimationComplete?.();
         }
+        // Reset completion state if user scrolls back to earlier frames
+        else if (newFrame < totalFrames - 20 && animationCompleted) {
+          setAnimationCompleted(false);
+        }
       }
     };
 
@@ -107,6 +111,10 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
         if (newFrame >= totalFrames - 5 && !animationCompleted) {
           setAnimationCompleted(true);
           onAnimationComplete?.();
+        }
+        // Reset completion state if user scrolls back to earlier frames
+        else if (newFrame < totalFrames - 20 && animationCompleted) {
+          setAnimationCompleted(false);
         }
       }
 
