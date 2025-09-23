@@ -10,7 +10,7 @@ export default function Footer() {
 
   return (
     <motion.footer 
-      className="w-full py-8 px-4 border-t border-white/20"
+      className="w-full py-4 px-4 bg-[#1A2071]/90 backdrop-blur-sm border-t border-white/20"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.3 }}

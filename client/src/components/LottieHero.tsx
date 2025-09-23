@@ -22,9 +22,10 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const scrollDelta = currentScrollY - lastScrollY;
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault(); // Prevent actual scrolling
+      
+      const scrollDelta = e.deltaY;
       
       if (lottieRef.current && lottieRef.current.goToAndStop) {
         // Get current frame
@@ -36,7 +37,7 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
         const scrollSensitivity = (frameRate * 3) / 100; // 3 seconds of animation per 100px scroll
         
         // Calculate new frame based on scroll direction
-        const frameChange = scrollDelta * scrollSensitivity;
+        const frameChange = scrollDelta * scrollSensitivity * 0.1; // Reduce sensitivity for wheel events
         let newFrame = Math.max(0, Math.min(totalFrames - 1, currentFrame + frameChange));
         
         lottieRef.current.goToAndStop(newFrame, true);
@@ -47,32 +48,67 @@ export default function LottieHero({ onAnimationComplete }: LottieHeroProps) {
           onAnimationComplete?.();
         }
       }
-      
-      setLastScrollY(currentScrollY);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    // Add wheel event listener to prevent scrolling and control animation
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    
+    // Also add touch events for mobile
+    let touchStartY = 0;
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+    
+    const handleTouchMove = (e: TouchEvent) => {
+      e.preventDefault(); // Prevent scrolling
+      const touchY = e.touches[0].clientY;
+      const scrollDelta = touchStartY - touchY;
+      
+      if (lottieRef.current && lottieRef.current.goToAndStop) {
+        const currentFrame = lottieRef.current.animationItem?.currentFrame || 0;
+        const totalFrames = lottieRef.current.animationItem?.totalFrames || 100;
+        
+        const frameRate = 30;
+        const scrollSensitivity = (frameRate * 3) / 100;
+        const frameChange = scrollDelta * scrollSensitivity * 0.5;
+        let newFrame = Math.max(0, Math.min(totalFrames - 1, currentFrame + frameChange));
+        
+        lottieRef.current.goToAndStop(newFrame, true);
+        
+        if (newFrame >= totalFrames - 5 && !animationCompleted) {
+          setAnimationCompleted(true);
+          onAnimationComplete?.();
+        }
+      }
+      
+      touchStartY = touchY;
+    };
+
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false });
     
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
     };
-  }, [lastScrollY, animationCompleted, onAnimationComplete]);
+  }, [animationCompleted, onAnimationComplete]);
 
   return (
     <motion.div 
-      className="flex justify-center items-center min-h-screen w-full"
+      className="fixed inset-0 flex justify-center items-center w-full h-full z-0"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
     >
-      <div className="w-full max-w-2xl aspect-square">
+      <div className="w-full h-full">
         {animationData ? (
           <Lottie
             lottieRef={lottieRef}
             animationData={animationData}
             loop={false}
             autoplay={false}
-            className="w-full h-full"
+            className="w-full h-full object-contain"
             data-testid="lottie-animation"
           />
         ) : (
