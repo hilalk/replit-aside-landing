@@ -15,9 +15,9 @@ export default function Footer() {
       transition={{ duration: 0.6, delay: 0.3 }}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <div className="flex flex-row justify-between items-center gap-2 md:gap-0">
           {/* Footer Links */}
-          <nav className="flex flex-wrap justify-center md:justify-start gap-6">
+          <nav className="flex justify-start gap-3 md:gap-6">
             {footerLinks.map((link) => (
               <Link
                 key={link.name}
@@ -25,9 +25,9 @@ export default function Footer() {
                 className="text-white hover:text-white/80 transition-colors duration-200"
                 style={{
                   fontFamily: 'Avenir, sans-serif',
-                  fontSize: '14px',
+                  fontSize: '12px',
                   fontWeight: 400,
-                  lineHeight: '22px',
+                  lineHeight: '18px',
                   letterSpacing: '-0.43px',
                   fontFeatureSettings: "'liga' off, 'clig' off"
                 }}
@@ -39,14 +39,14 @@ export default function Footer() {
           </nav>
 
           {/* Attribution */}
-          <div className="text-center md:text-right">
+          <div className="text-right flex-shrink-0">
             <p 
               className="text-white/80"
               style={{
                 fontFamily: 'Avenir, sans-serif',
-                fontSize: '14px',
+                fontSize: '12px',
                 fontWeight: 400,
-                lineHeight: '22px',
+                lineHeight: '18px',
                 letterSpacing: '-0.43px',
                 fontFeatureSettings: "'liga' off, 'clig' off"
               }}
