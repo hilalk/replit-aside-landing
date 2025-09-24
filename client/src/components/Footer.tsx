@@ -14,7 +14,7 @@ export default function Footer() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.3 }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="mx-auto">
         <div className="w-full relative flex flex-row justify-between items-center gap-2 md:gap-4">
           {/* Footer Links */}
           <nav className="flex justify-start gap-3 md:gap-6 flex-shrink-0">
