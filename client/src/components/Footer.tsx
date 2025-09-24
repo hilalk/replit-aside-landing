@@ -14,10 +14,10 @@ export default function Footer() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.3 }}
     >
-      <div className="mx-auto">
-        <div className="w-full flex flex-row justify-between items-center gap-2 md:gap-0">
+      <div className="max-w-6xl mx-auto">
+        <div className="w-full flex flex-row justify-between items-center gap-2 md:gap-4">
           {/* Footer Links */}
-          <nav className="flex justify-start gap-3 md:gap-6">
+          <nav className="flex justify-start gap-3 md:gap-6 flex-shrink-0">
             {footerLinks.map((link) => (
               <Link
                 key={link.name}
@@ -38,6 +38,24 @@ export default function Footer() {
             ))}
           </nav>
 
+          {/* Copyright */}
+          <div className="text-center flex-shrink-0 hidden md:block">
+            <p 
+              className="text-white/80"
+              style={{
+                fontFamily: 'Avenir, sans-serif',
+                fontSize: '12px',
+                fontWeight: 400,
+                lineHeight: '18px',
+                letterSpacing: '-0.43px',
+                fontFeatureSettings: "'liga' off, 'clig' off"
+              }}
+              data-testid="text-copyright"
+            >
+              Copyright © 2025 Aside Actor. All rights reserved.
+            </p>
+          </div>
+
           {/* Attribution */}
           <div className="text-right flex-shrink-0">
             <p 
@@ -51,7 +69,7 @@ export default function Footer() {
                 fontFeatureSettings: "'liga' off, 'clig' off"
               }}
             >
-              made with{' '}
+              Made with{' '}
               <span className="text-red-400">♥</span>
               {' '}by{' '}
               <a
