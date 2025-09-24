@@ -15,7 +15,7 @@ export default function Footer() {
       transition={{ duration: 0.6, delay: 0.3 }}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="w-full flex flex-row items-center gap-2 md:gap-4">
+        <div className="w-full relative flex flex-row justify-between items-center gap-2 md:gap-4">
           {/* Footer Links */}
           <nav className="flex justify-start gap-3 md:gap-6 flex-shrink-0">
             {footerLinks.map((link) => (
@@ -38,8 +38,8 @@ export default function Footer() {
             ))}
           </nav>
 
-          {/* Copyright - Centered */}
-          <div className="flex-1 flex justify-center hidden md:flex">
+          {/* Copyright - Absolutely Centered to Page */}
+          <div className="absolute left-1/2 transform -translate-x-1/2 hidden md:block">
             <p 
               className="text-white/80"
               style={{
