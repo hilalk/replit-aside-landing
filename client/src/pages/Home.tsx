@@ -20,29 +20,23 @@ export default function Home() {
     setIsModalOpen(true);
   };
 
-  const handleSignupSubmit = async (data: { name: string; email: string }) => {
-    try {
-      const response = await fetch('/api/beta-signup', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
+  const handleSignupSubmit = async (data: { name: string; email: string; agreeToTerms: boolean; termsAgreedAt: string }) => {
+    const response = await fetch('/api/beta-signup', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
 
-      const result = await response.json();
+    const result = await response.json();
 
-      if (result.success) {
-        console.log('Beta signup successful:', result.message);
-        // Modal will show thank you screen and stay open until user closes it
-      } else {
-        console.error('Beta signup failed:', result.message);
-        // TODO: Show error toast
-      }
-    } catch (error) {
-      console.error('Beta signup error:', error);
-      // TODO: Show error toast
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Signup failed. Please try again.');
     }
+
+    console.log('Beta signup successful:', result.message);
+    // Modal will show thank you screen and stay open until user closes it
   };
 
   return (

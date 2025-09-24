@@ -10,7 +10,7 @@ import { useForm } from 'react-hook-form';
 interface BetaSignupModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: { name: string; email: string }) => void;
+  onSubmit: (data: { name: string; email: string; agreeToTerms: boolean; termsAgreedAt: string }) => void;
 }
 
 interface FormData {
@@ -21,6 +21,8 @@ interface FormData {
 
 export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignupModalProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [agreeToTerms, setAgreeToTerms] = useState(false);
   
   const { register, handleSubmit, reset, formState: { errors, isValid } } = useForm<FormData>({
@@ -31,18 +33,36 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
     }
   });
 
-  const canSubmit = isValid && agreeToTerms;
+  const canSubmit = isValid && agreeToTerms && !isSubmitting;
 
-  const handleFormSubmit = (data: FormData) => {
+  const handleFormSubmit = async (data: FormData) => {
     if (!agreeToTerms) {
       return; // Don't submit if terms not agreed
     }
-    onSubmit(data);
-    setIsSubmitted(true);
+    
+    setIsSubmitting(true);
+    setSubmitError(null);
+    
+    try {
+      await onSubmit({
+        name: data.name,
+        email: data.email,
+        agreeToTerms: true,
+        termsAgreedAt: new Date().toISOString()
+      });
+      // Only show success if API call succeeded
+      setIsSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Signup failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {
     setIsSubmitted(false);
+    setIsSubmitting(false);
+    setSubmitError(null);
     setAgreeToTerms(false);
     reset();
     onClose();
@@ -166,6 +186,12 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                     </p>
                   )}
 
+                  {submitError && (
+                    <div className="text-red-500 text-sm text-center" data-testid="error-submit">
+                      {submitError}
+                    </div>
+                  )}
+
                   <Button
                     type="submit"
                     disabled={!canSubmit}
@@ -180,7 +206,7 @@ export default function BetaSignupModal({ isOpen, onClose, onSubmit }: BetaSignu
                     }}
                     data-testid="button-submit-form"
                   >
-                    Join Beta
+                    {isSubmitting ? 'Joining...' : 'Join Beta'}
                   </Button>
                 </form>
               </>
