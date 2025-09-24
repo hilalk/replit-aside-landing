@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Lottie from "lottie-react";
+import lottie from 'lottie-web';
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
@@ -17,6 +18,10 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
   const [loadingAnimationData, setLoadingAnimationData] = useState<any>(null);
   const [showScrollArrow, setShowScrollArrow] = useState(false);
   const [autoPlayFinished, setAutoPlayFinished] = useState(false);
+  const [useDirectLottie, setUseDirectLottie] = useState(false);
+  const [animationFailed, setAnimationFailed] = useState(false);
+  const [loadingTimeout, setLoadingTimeout] = useState(false);
+  const directLottieRef = useRef<HTMLDivElement>(null);
   
   // Mobile navigation states
   const [currentSection, setCurrentSection] = useState(0);
@@ -68,6 +73,33 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
     }
   };
 
+  // Initialize browser compatibility validation
+  useEffect(() => {
+    console.log('Browser detection:', browser);
+    console.log('Optimal renderer:', getOptimalRenderer());
+    
+    // Check for known problematic versions
+    if (browser.isFirefox && browser.version !== 'unknown') {
+      const version = parseInt(browser.version);
+      if (version < 100) {
+        console.warn('Firefox version may have Lottie compatibility issues. Consider updating.');
+      }
+    }
+    
+    // Check for required features
+    const features = {
+      requestAnimationFrame: typeof requestAnimationFrame !== 'undefined',
+      webGL: !!document.createElement('canvas').getContext('webgl'),
+      svg: !!document.createElementNS && !!document.createElementNS('http://www.w3.org/2000/svg', 'svg').createSVGRect
+    };
+    
+    console.log('Browser feature support:', features);
+    
+    if (!features.requestAnimationFrame) {
+      console.error('Browser lacks requestAnimationFrame support - animations may not work properly');
+    }
+  }, []);
+
   // Load loading animation data
   useEffect(() => {
     fetch("/aside-loading-animation.json")
@@ -82,38 +114,142 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
     
     fetch(animationFile)
       .then((response) => response.json())
-      .then((data) => setAnimationData(data))
-      .catch((error) => console.error("Error loading animation:", error));
+      .then((data) => {
+        console.log('Animation data loaded successfully for:', getBrowserInfo());
+        setAnimationData(data);
+      })
+      .catch((error) => {
+        console.error("Error loading animation:", error);
+        console.error('Animation failed to load on browser:', browser);
+      });
   }, []);
+
+  // Robust browser detection
+  const getBrowserInfo = () => {
+    const userAgent = navigator.userAgent;
+    const isFirefox = /Firefox\/(\d+)/.test(userAgent);
+    const isEdge = /Edg\/(\d+)/.test(userAgent); // Modern Edge uses Edg/
+    const isSafari = /Version\/(\d+).*Safari/.test(userAgent) && !isEdge;
+    const isChrome = /Chrome\/(\d+)/.test(userAgent) && !isEdge;
+    
+    let version = 'unknown';
+    if (isFirefox) {
+      version = userAgent.match(/Firefox\/(\d+)/)?.[1] || 'unknown';
+    } else if (isChrome) {
+      version = userAgent.match(/Chrome\/(\d+)/)?.[1] || 'unknown';
+    } else if (isEdge) {
+      version = userAgent.match(/Edg\/(\d+)/)?.[1] || 'unknown';
+    } else if (isSafari) {
+      version = userAgent.match(/Version\/(\d+)/)?.[1] || 'unknown';
+    }
+    
+    return { isFirefox, isSafari, isChrome, isEdge, version, userAgent };
+  };
+
+  const browser = getBrowserInfo();
+
+  // Feature detection for renderer selection
+  const getOptimalRenderer = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      const hasWebGL = !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+      const hasOffscreenCanvas = typeof OffscreenCanvas !== 'undefined';
+      
+      // Firefox benefits from canvas renderer for complex animations
+      if (browser.isFirefox) {
+        return hasWebGL ? 'canvas' : 'svg';
+      }
+      
+      // Use SVG for other browsers unless WebGL is unavailable
+      return hasWebGL ? 'svg' : 'canvas';
+    } catch (error) {
+      console.warn('Feature detection failed:', error);
+      return 'svg'; // Safe fallback
+    }
+  };
 
   // Auto-play to 9th second when animation is ready
   useEffect(() => {
     if (animationData && lottieRef.current) {
-      // Wait a bit for the Lottie to fully initialize
+      // Firefox needs extra time to initialize properly
+      const initDelay = browser.isFirefox ? 300 : 100;
+      
       const timer = setTimeout(() => {
         if (lottieRef.current && lottieRef.current.animationItem) {
           const animationItem = lottieRef.current.animationItem;
 
-          // Start auto-playing from beginning
-          animationItem.goToAndPlay(0);
-
-          // Stop at 8th second on mobile, 9th second on desktop
-          const autoplayDuration = isMobile() ? 8000 : 9000;
-          setTimeout(() => {
-            if (lottieRef.current && lottieRef.current.animationItem) {
-              lottieRef.current.animationItem.pause();
-              setAutoPlayFinished(true);
-              if (isMobile()) {
-                setShowFloatingButton(true);
-              } else {
-                setShowScrollArrow(true);
-              }
+          try {
+            // Firefox-specific: Force resize before playing
+            if (browser.isFirefox) {
+              animationItem.resize();
+              // Additional delay for Firefox rendering
+              setTimeout(() => {
+                try {
+                  animationItem.goToAndPlay(0);
+                } catch (error) {
+                  console.warn('Firefox animation start error:', error);
+                  // Fallback: Try simple play
+                  animationItem.play();
+                }
+              }, 50);
+            } else {
+              animationItem.goToAndPlay(0);
             }
-          }, autoplayDuration);
+
+            // Stop at 8th second on mobile, 9th second on desktop
+            const autoplayDuration = isMobile() ? 8000 : 9000;
+            setTimeout(() => {
+              if (lottieRef.current && lottieRef.current.animationItem) {
+                try {
+                  lottieRef.current.animationItem.pause();
+                  setAutoPlayFinished(true);
+                  if (isMobile()) {
+                    setShowFloatingButton(true);
+                  } else {
+                    setShowScrollArrow(true);
+                  }
+                } catch (error) {
+                  console.warn('Animation pause error:', error);
+                  // Still set the finished state even if pause fails
+                  setAutoPlayFinished(true);
+                }
+              }
+            }, autoplayDuration);
+          } catch (error) {
+            console.error('Animation initialization error:', error);
+            // Fallback: Still show UI controls
+            setAutoPlayFinished(true);
+            if (isMobile()) {
+              setShowFloatingButton(true);
+            } else {
+              setShowScrollArrow(true);
+            }
+          }
         }
-      }, 100); // Small delay to ensure Lottie is initialized
+      }, initDelay);
 
       return () => clearTimeout(timer);
+    }
+  }, [animationData]);
+
+  // Firefox-specific: Handle window load event for better reliability
+  useEffect(() => {
+    if (!browser.isFirefox) return;
+
+    const handleWindowLoad = () => {
+      // Force animation refresh on window load for Firefox
+      if (lottieRef.current?.animationItem) {
+        setTimeout(() => {
+          lottieRef.current.animationItem.resize();
+        }, 100);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      handleWindowLoad();
+    } else {
+      window.addEventListener('load', handleWindowLoad);
+      return () => window.removeEventListener('load', handleWindowLoad);
     }
   }, [animationData]);
 
@@ -189,13 +325,30 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
             animationData={animationData}
             loop={false}
             autoplay={false}
-            rendererSettings={{ preserveAspectRatio: 'xMidYMid slice' }}
+            rendererSettings={{ 
+              preserveAspectRatio: 'xMidYMid slice',
+              progressiveLoad: true,
+              hideOnTransparent: true
+            }}
             className="absolute inset-0 w-full h-full object-cover md:object-contain"
             style={{
               width: '100%',
               height: '100%',
               minWidth: '100vw',
               minHeight: '100vh'
+            }}
+            onLoadedData={() => {
+              // Firefox-specific: Force refresh after load
+              if (browser.isFirefox && lottieRef.current?.animationItem) {
+                setTimeout(() => {
+                  lottieRef.current.animationItem.resize();
+                }, 100);
+              }
+            }}
+            onError={(error) => {
+              console.error('Lottie animation error:', error);
+              // Fallback for animation errors
+              setAnimationData(null);
             }}
             data-testid="lottie-animation"
           />
