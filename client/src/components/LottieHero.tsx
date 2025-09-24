@@ -43,14 +43,15 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
           // Start auto-playing from beginning
           animationItem.goToAndPlay(0);
 
-          // Stop at 9th second (9000ms)
+          // Stop at 8th second on mobile, 9th second on desktop
+          const autoplayDuration = isMobile() ? 8000 : 9000;
           setTimeout(() => {
             if (lottieRef.current && lottieRef.current.animationItem) {
               lottieRef.current.animationItem.pause();
               setAutoPlayFinished(true);
               setShowScrollArrow(true);
             }
-          }, 9000);
+          }, autoplayDuration);
         }
       }, 100); // Small delay to ensure Lottie is initialized
 
