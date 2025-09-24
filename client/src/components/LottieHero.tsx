@@ -251,9 +251,21 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
             color: '#1A2071'
           }}
           initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
+          animate={{ 
+            opacity: 1, 
+            scale: 1,
+            y: [0, -4, 0]
+          }}
           exit={{ opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.3 }}
+          transition={{ 
+            opacity: { duration: 0.3 },
+            scale: { duration: 0.3 },
+            y: { 
+              duration: 2, 
+              repeat: Infinity, 
+              ease: "easeInOut" 
+            }
+          }}
           onClick={() => {
             const isAtEnd = currentSection === 3;
             navigateToSection(isAtEnd ? 'prev' : 'next');
