@@ -45,15 +45,13 @@ export default function BetaSignupButton({
         duration: 0.8,
       }}
     >
-      {/* Full bleed background SVG */}
-      <img
-        src={comingSoonImage}
-        alt="Coming Soon"
-        className="absolute inset-0 w-full h-full object-cover"
+      {/* Full bleed background - Use background color instead of SVG with text */}
+      <div 
+        className="absolute inset-0 w-full h-full"
         style={{
+          background: 'linear-gradient(135deg, #4F46E5 0%, #1A2071 50%, #0F172A 100%)',
           zIndex: 1,
         }}
-        data-testid="img-coming-soon"
       />
 
       {/* Content overlay */}
@@ -61,22 +59,24 @@ export default function BetaSignupButton({
         className="absolute inset-0 flex flex-col items-center justify-center"
         style={{ zIndex: 2 }}
       >
-        {/* COMING SOON heading */}
-        <h1
-          className="text-center mb-8"
-          style={{
-            color: "#FEE191",
-            textAlign: "center",
-            fontFamily: "Limelight",
-            fontSize: "120px",
-            fontStyle: "normal",
-            fontWeight: 400,
-            lineHeight: "normal",
-          }}
-          data-testid="text-coming-soon-heading"
-        >
-          COMING SOON
-        </h1>
+        {/* COMING SOON heading - Mobile Only */}
+        {isMobile() && (
+          <h1
+            className="text-center mb-8"
+            style={{
+              color: "#FEE191",
+              textAlign: "center",
+              fontFamily: "'Limelight', serif",
+              fontSize: "120px",
+              fontStyle: "normal",
+              fontWeight: 400,
+              lineHeight: "normal",
+            }}
+            data-testid="text-coming-soon-heading"
+          >
+            COMING SOON
+          </h1>
+        )}
 
         <div
           className="text-center mb-8 max-w-md px-6"
