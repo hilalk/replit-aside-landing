@@ -76,11 +76,14 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
         // Calculate scroll sensitivity (3 seconds worth of frames)
         const frameRate = 30; // Assuming 30fps
         const scrollSensitivity = (frameRate * 3) / 100; // 3 seconds of animation per 100px scroll
+        
+        // Set minimum frame to 3-second mark (users can't scrub back before 3rd second)
+        const minFrame = autoPlayFinished ? frameRate * 3 : 0; // 90 frames for 3 seconds at 30fps
 
         // Calculate new frame based on scroll direction
         const frameChange = scrollDelta * scrollSensitivity * 0.1; // Reduce sensitivity for wheel events
         let newFrame = Math.max(
-          0,
+          minFrame,
           Math.min(totalFrames - 1, currentFrame + frameChange),
         );
 
@@ -121,9 +124,13 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
 
         const frameRate = 30;
         const scrollSensitivity = (frameRate * 3) / 100;
+        
+        // Set minimum frame to 3-second mark (users can't scrub back before 3rd second)
+        const minFrame = autoPlayFinished ? frameRate * 3 : 0; // 90 frames for 3 seconds at 30fps
+        
         const frameChange = scrollDelta * scrollSensitivity * 0.5;
         let newFrame = Math.max(
-          0,
+          minFrame,
           Math.min(totalFrames - 1, currentFrame + frameChange),
         );
 
@@ -158,7 +165,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
       heroElement.removeEventListener("touchstart", handleTouchStart);
       heroElement.removeEventListener("touchmove", handleTouchMove);
     };
-  }, [animationCompleted, onAnimationComplete, onAnimationReset, showScrollArrow]);
+  }, [animationCompleted, onAnimationComplete, onAnimationReset, showScrollArrow, autoPlayFinished]);
 
   return (
     <motion.div
