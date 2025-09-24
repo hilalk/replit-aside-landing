@@ -1,0 +1,26 @@
+{
+  "name": "Aside - AI Acting Preparation",
+  "short_name": "Aside",
+  "description": "AI-powered acting preparation app currently in beta",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1A2071",
+  "theme_color": "#1A2071",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
