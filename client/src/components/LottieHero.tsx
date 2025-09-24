@@ -14,6 +14,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
   const [lastScrollY, setLastScrollY] = useState(0);
   const [animationCompleted, setAnimationCompleted] = useState(false);
   const [animationData, setAnimationData] = useState<any>(null);
+  const [loadingAnimationData, setLoadingAnimationData] = useState<any>(null);
   const [showScrollArrow, setShowScrollArrow] = useState(false);
   const [autoPlayFinished, setAutoPlayFinished] = useState(false);
   
@@ -66,6 +67,14 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
       }
     }
   };
+
+  // Load loading animation data
+  useEffect(() => {
+    fetch("/aside-loading-animation.json")
+      .then((response) => response.json())
+      .then((data) => setLoadingAnimationData(data))
+      .catch((error) => console.error("Error loading loading animation:", error));
+  }, []);
 
   // Load animation data - mobile or desktop version
   useEffect(() => {
@@ -193,8 +202,29 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
         ) : (
           <div className="w-full h-full flex items-center justify-center text-white">
             <div className="text-center">
-              <div className="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-              <p>Loading animation...</p>
+              {loadingAnimationData ? (
+                <Lottie
+                  animationData={loadingAnimationData}
+                  loop={true}
+                  autoplay={true}
+                  className="w-24 h-24 mx-auto mb-4"
+                  data-testid="loading-animation"
+                />
+              ) : (
+                <div className="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+              )}
+              <p 
+                style={{
+                  fontFamily: 'Avenir, sans-serif',
+                  fontSize: '14px',
+                  fontWeight: 400,
+                  lineHeight: '18px',
+                  letterSpacing: '-0.43px',
+                  fontFeatureSettings: "'liga' off, 'clig' off"
+                }}
+              >
+                Loading animation...
+              </p>
             </div>
           </div>
         )}
@@ -254,14 +284,14 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
           animate={{ 
             opacity: 1, 
             scale: 1,
-            y: [0, -4, 0]
+            y: [0, -6, 0]
           }}
-          exit={{ opacity: 0, scale: 0.8 }}
+          exit={{ opacity: 0, scale: 0.2 }}
           transition={{ 
-            opacity: { duration: 0.3 },
-            scale: { duration: 0.3 },
+            opacity: { duration: 0.05 },
+            scale: { duration: 0.05 },
             y: { 
-              duration: 2, 
+              duration: 0.5, 
               repeat: Infinity, 
               ease: "easeInOut" 
             }
