@@ -53,7 +53,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
         zIndex: 2,
         paddingTop: isMobile() ? '100px' : '220px'
       }}>
-        <div className={`text-center mb-8 px-6 ${isMobile() ? 'max-w-md' : 'max-w-sm'}`} style={{ pointerEvents: 'auto' }}>
+        <div className={`text-center mb-8 px-6 ${isMobile() ? 'max-w-md' : 'max-w-lg'}`} style={{ pointerEvents: 'auto' }}>
           <p 
             className="text-white text-lg leading-relaxed"
             style={{
