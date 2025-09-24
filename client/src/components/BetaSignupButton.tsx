@@ -50,6 +50,23 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       
       {/* Content overlay */}
       <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ zIndex: 2 }}>
+        {/* COMING SOON heading */}
+        <h1 
+          className="text-center mb-8"
+          style={{
+            color: '#FEE191',
+            textAlign: 'center',
+            fontFamily: 'Limelight',
+            fontSize: '120px',
+            fontStyle: 'normal',
+            fontWeight: 400,
+            lineHeight: 'normal'
+          }}
+          data-testid="text-coming-soon-heading"
+        >
+          COMING SOON
+        </h1>
+        
         <div className="text-center mb-8 max-w-md px-6" style={{ pointerEvents: 'auto' }}>
           <p 
             className="text-white text-lg leading-relaxed"
