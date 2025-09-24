@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import ComingSoonSvg from '@assets/Coming soon.svg';
+import ComingSoonMobileSvg from '@assets/Coming-soon-marketing-mobile.svg';
 
 interface BetaSignupButtonProps {
   isVisible: boolean;
@@ -11,6 +12,14 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
   if (!isVisible) {
     return null;
   }
+
+  // Detect if mobile device
+  const isMobile = () => {
+    return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  };
+
+  // Choose appropriate SVG based on device
+  const comingSoonImage = isMobile() ? ComingSoonMobileSvg : ComingSoonSvg;
 
   return (
     <motion.div
@@ -30,7 +39,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
     >
       {/* Full bleed background SVG */}
       <img 
-        src={ComingSoonSvg} 
+        src={comingSoonImage} 
         alt="Coming Soon" 
         className="absolute inset-0 w-full h-full object-cover"
         style={{
