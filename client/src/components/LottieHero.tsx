@@ -175,7 +175,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
             animationData={animationData}
             loop={false}
             autoplay={false}
-            className="w-full h-full object-contain"
+            className="w-full h-full object-cover"
             data-testid="lottie-animation"
           />
         ) : (
