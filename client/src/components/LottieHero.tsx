@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Lottie from "lottie-react";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 interface LottieHeroProps {
   onAnimationComplete?: () => void;
@@ -16,10 +16,51 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
   const [animationData, setAnimationData] = useState<any>(null);
   const [showScrollArrow, setShowScrollArrow] = useState(false);
   const [autoPlayFinished, setAutoPlayFinished] = useState(false);
+  
+  // Mobile navigation states
+  const [currentSection, setCurrentSection] = useState(0);
+  const [showFloatingButton, setShowFloatingButton] = useState(false);
 
   // Detect if mobile device
   const isMobile = () => {
     return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  };
+
+  // Mobile navigation function
+  const navigateToSection = (direction: 'next' | 'prev') => {
+    if (!lottieRef.current || !lottieRef.current.animationItem) return;
+    
+    const frameRate = lottieRef.current.animationItem.frameRate || 30;
+    const sections = [
+      Math.round(8 * frameRate),      // Section 0: 8 seconds
+      Math.round(10.15 * frameRate),  // Section 1: 10.15 seconds
+      Math.round(13.50 * frameRate),  // Section 2: 13.50 seconds
+      Math.round(15 * frameRate)      // Section 3: 15 seconds
+    ];
+    const minFrame = Math.round(3.39 * frameRate); // Can't go back beyond 3.39 seconds
+    
+    let newSection = currentSection;
+    
+    if (direction === 'next' && currentSection < sections.length - 1) {
+      newSection = currentSection + 1;
+    } else if (direction === 'prev' && currentSection > 0) {
+      newSection = currentSection - 1;
+    }
+    
+    if (newSection !== currentSection) {
+      const targetFrame = Math.max(minFrame, sections[newSection]);
+      lottieRef.current.goToAndStop(Math.round(targetFrame), true);
+      setCurrentSection(newSection);
+      
+      // Show coming soon section at final section
+      if (newSection === sections.length - 1 && !animationCompleted) {
+        setAnimationCompleted(true);
+        onAnimationComplete?.();
+      } else if (newSection < sections.length - 1 && animationCompleted) {
+        setAnimationCompleted(false);
+        onAnimationReset?.();
+      }
+    }
   };
 
   // Load animation data - mobile or desktop version
@@ -49,7 +90,11 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
             if (lottieRef.current && lottieRef.current.animationItem) {
               lottieRef.current.animationItem.pause();
               setAutoPlayFinished(true);
-              setShowScrollArrow(true);
+              if (isMobile()) {
+                setShowFloatingButton(true);
+              } else {
+                setShowScrollArrow(true);
+              }
             }
           }, autoplayDuration);
         }
@@ -60,7 +105,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
   }, [animationData]);
 
   useEffect(() => {
-    if (!heroRef.current) return;
+    if (!heroRef.current || isMobile()) return; // Skip scroll events for mobile
 
     const heroElement = heroRef.current;
 
@@ -75,11 +120,11 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
         const totalFrames = lottieRef.current.animationItem?.totalFrames || 100;
 
         // Calculate scroll sensitivity (3 seconds worth of frames)
-        const frameRate = 30; // Assuming 30fps
+        const frameRate = lottieRef.current?.animationItem?.frameRate || 30;
         const scrollSensitivity = (frameRate * 3) / 100; // 3 seconds of animation per 100px scroll
         
-        // Set minimum frame to 3-second mark (users can't scrub back before 3rd second)
-        const minFrame = autoPlayFinished ? frameRate * 3 : 0; // 90 frames for 3 seconds at 30fps
+        // Set minimum frame to 3.39-second mark (users can't scrub back before 3.39 seconds)
+        const minFrame = autoPlayFinished ? Math.round(frameRate * 3.39) : 0; // Align with mobile boundary
 
         // Calculate new frame based on scroll direction
         const frameChange = scrollDelta * scrollSensitivity * 0.1; // Reduce sensitivity for wheel events
@@ -88,7 +133,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
           Math.min(totalFrames - 1, currentFrame + frameChange),
         );
 
-        lottieRef.current.goToAndStop(newFrame, true);
+        lottieRef.current.goToAndStop(Math.round(newFrame), true);
 
         // Hide scroll arrow when user starts scrolling
         if (showScrollArrow) {
@@ -108,63 +153,11 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
       }
     };
 
-    // Also add touch events for mobile
-    let touchStartY = 0;
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      e.preventDefault(); // Prevent scrolling
-      const touchY = e.touches[0].clientY;
-      const scrollDelta = touchStartY - touchY;
-
-      if (lottieRef.current && lottieRef.current.goToAndStop) {
-        const currentFrame = lottieRef.current.animationItem?.currentFrame || 0;
-        const totalFrames = lottieRef.current.animationItem?.totalFrames || 100;
-
-        const frameRate = 30;
-        const scrollSensitivity = (frameRate * 3) / 100;
-        
-        // Set minimum frame to 3-second mark (users can't scrub back before 3rd second)
-        const minFrame = autoPlayFinished ? frameRate * 3 : 0; // 90 frames for 3 seconds at 30fps
-        
-        const frameChange = scrollDelta * scrollSensitivity * 0.5;
-        let newFrame = Math.max(
-          minFrame,
-          Math.min(totalFrames - 1, currentFrame + frameChange),
-        );
-
-        lottieRef.current.goToAndStop(newFrame, true);
-
-        // Hide scroll arrow when user starts scrolling
-        if (showScrollArrow) {
-          setShowScrollArrow(false);
-        }
-
-        if (newFrame >= totalFrames - 5 && !animationCompleted) {
-          setAnimationCompleted(true);
-          onAnimationComplete?.();
-        }
-        // Reset completion state if user scrolls back to earlier frames
-        else if (newFrame < totalFrames - 20 && animationCompleted) {
-          setAnimationCompleted(false);
-          onAnimationReset?.();
-        }
-      }
-
-      touchStartY = touchY;
-    };
-
-    // Add event listeners to the hero element instead of window
+    // Add event listeners to the hero element instead of window (desktop only)
     heroElement.addEventListener("wheel", handleWheel, { passive: false });
-    heroElement.addEventListener("touchstart", handleTouchStart, { passive: true });
-    heroElement.addEventListener("touchmove", handleTouchMove, { passive: false });
 
     return () => {
       heroElement.removeEventListener("wheel", handleWheel);
-      heroElement.removeEventListener("touchstart", handleTouchStart);
-      heroElement.removeEventListener("touchmove", handleTouchMove);
     };
   }, [animationCompleted, onAnimationComplete, onAnimationReset, showScrollArrow, autoPlayFinished]);
 
@@ -203,8 +196,8 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
         )}
       </div>
       
-      {/* Bouncy Scroll Arrow */}
-      {showScrollArrow && (
+      {/* Desktop Scroll Arrow */}
+      {showScrollArrow && !isMobile() && (
         <motion.div
           className="absolute bottom-20 left-1/2 transform -translate-x-1/2 z-10"
           initial={{ opacity: 0, y: 10 }}
@@ -243,6 +236,32 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
             />
           </div>
         </motion.div>
+      )}
+      
+      {/* Mobile Floating Navigation Button */}
+      {showFloatingButton && isMobile() && (
+        <motion.button
+          className="fixed bottom-20 right-6 w-12 h-12 rounded-full flex items-center justify-center z-[70] shadow-lg"
+          style={{
+            backgroundColor: '#CACEFF',
+            color: '#1A2071'
+          }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.3 }}
+          onClick={() => {
+            const isAtEnd = currentSection === 3;
+            navigateToSection(isAtEnd ? 'prev' : 'next');
+          }}
+          data-testid="button-mobile-navigation"
+        >
+          {currentSection === 3 ? (
+            <ChevronUp className="w-6 h-6" strokeWidth={2} />
+          ) : (
+            <ChevronDown className="w-6 h-6" strokeWidth={2} />
+          )}
+        </motion.button>
       )}
     </motion.div>
   );
