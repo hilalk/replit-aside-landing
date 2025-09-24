@@ -11,9 +11,7 @@ interface LottieHeroProps {
 export default function LottieHero({ onAnimationComplete, onAnimationReset }: LottieHeroProps) {
   const lottieRef = useRef<any>(null);
   const heroRef = useRef<HTMLDivElement>(null);
-  const [currentStep, setCurrentStep] = useState(0);
-  const accumulatedDelta = useRef(0);
-  const debounceTimer = useRef<NodeJS.Timeout | null>(null);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const [animationCompleted, setAnimationCompleted] = useState(false);
   const [animationData, setAnimationData] = useState<any>(null);
   const [showScrollArrow, setShowScrollArrow] = useState(false);
@@ -60,121 +58,107 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
     }
   }, [animationData]);
 
-  // Snap to step boundary function
-  const snapToStep = (step: number) => {
-    if (!lottieRef.current?.animationItem) return;
-    
-    const animationItem = lottieRef.current.animationItem;
-    const frameRate = animationItem.frameRate || 30;
-    const totalFrames = animationItem.totalFrames || 100;
-    const framesPerStep = Math.round(frameRate * 3); // 3 seconds per step
-    const maxSteps = Math.floor((totalFrames - 1) / framesPerStep);
-    
-    // Clamp step to valid range
-    const clampedStep = Math.max(0, Math.min(maxSteps, step));
-    const targetFrame = clampedStep * framesPerStep;
-    
-    lottieRef.current.goToAndStop(targetFrame, true);
-    setCurrentStep(clampedStep);
-    
-    // Check completion logic
-    if (clampedStep === maxSteps && !animationCompleted) {
-      setAnimationCompleted(true);
-      onAnimationComplete?.();
-    } else if (clampedStep < maxSteps && animationCompleted) {
-      setAnimationCompleted(false);
-      onAnimationReset?.();
-    }
-  };
-
   useEffect(() => {
     if (!heroRef.current) return;
 
     const heroElement = heroRef.current;
 
     const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      
-      // Hide scroll arrow on first interaction
-      if (showScrollArrow) {
-        setShowScrollArrow(false);
-      }
-      
-      // Accumulate scroll delta
-      accumulatedDelta.current += e.deltaY;
-      
-      // Clear existing timer
-      if (debounceTimer.current) {
-        clearTimeout(debounceTimer.current);
-      }
-      
-      // Set new timer to process accumulated scroll
-      debounceTimer.current = setTimeout(() => {
-        const threshold = 60; // pixels per step
-        const stepChange = Math.round(accumulatedDelta.current / threshold);
-        const maxStepJump = 2; // Prevent huge jumps
-        const clampedStepChange = Math.max(-maxStepJump, Math.min(maxStepJump, stepChange));
-        
-        if (clampedStepChange !== 0) {
-          snapToStep(currentStep + clampedStepChange);
+      e.preventDefault(); // Prevent actual scrolling
+
+      const scrollDelta = e.deltaY;
+
+      if (lottieRef.current && lottieRef.current.goToAndStop) {
+        // Get current frame
+        const currentFrame = lottieRef.current.animationItem?.currentFrame || 0;
+        const totalFrames = lottieRef.current.animationItem?.totalFrames || 100;
+
+        // Calculate scroll sensitivity (3 seconds worth of frames)
+        const frameRate = 30; // Assuming 30fps
+        const scrollSensitivity = (frameRate * 3) / 100; // 3 seconds of animation per 100px scroll
+
+        // Calculate new frame based on scroll direction
+        const frameChange = scrollDelta * scrollSensitivity * 0.1; // Reduce sensitivity for wheel events
+        let newFrame = Math.max(
+          0,
+          Math.min(totalFrames - 1, currentFrame + frameChange),
+        );
+
+        lottieRef.current.goToAndStop(newFrame, true);
+
+        // Hide scroll arrow when user starts scrolling
+        if (showScrollArrow) {
+          setShowScrollArrow(false);
         }
-        
-        // Reset accumulator
-        accumulatedDelta.current = 0;
-      }, 150); // 150ms debounce
+
+        // Check if animation is complete (near the end)
+        if (newFrame >= totalFrames - 5 && !animationCompleted) {
+          setAnimationCompleted(true);
+          onAnimationComplete?.();
+        }
+        // Reset completion state if user scrolls back to earlier frames
+        else if (newFrame < totalFrames - 20 && animationCompleted) {
+          setAnimationCompleted(false);
+          onAnimationReset?.();
+        }
+      }
     };
 
-    // Touch handling for mobile
+    // Also add touch events for mobile
     let touchStartY = 0;
-    let touchAccumulated = 0;
-    
     const handleTouchStart = (e: TouchEvent) => {
       touchStartY = e.touches[0].clientY;
-      touchAccumulated = 0;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      e.preventDefault();
+      e.preventDefault(); // Prevent scrolling
       const touchY = e.touches[0].clientY;
-      touchAccumulated += (touchStartY - touchY);
+      const scrollDelta = touchStartY - touchY;
+
+      if (lottieRef.current && lottieRef.current.goToAndStop) {
+        const currentFrame = lottieRef.current.animationItem?.currentFrame || 0;
+        const totalFrames = lottieRef.current.animationItem?.totalFrames || 100;
+
+        const frameRate = 30;
+        const scrollSensitivity = (frameRate * 3) / 100;
+        const frameChange = scrollDelta * scrollSensitivity * 0.5;
+        let newFrame = Math.max(
+          0,
+          Math.min(totalFrames - 1, currentFrame + frameChange),
+        );
+
+        lottieRef.current.goToAndStop(newFrame, true);
+
+        // Hide scroll arrow when user starts scrolling
+        if (showScrollArrow) {
+          setShowScrollArrow(false);
+        }
+
+        if (newFrame >= totalFrames - 5 && !animationCompleted) {
+          setAnimationCompleted(true);
+          onAnimationComplete?.();
+        }
+        // Reset completion state if user scrolls back to earlier frames
+        else if (newFrame < totalFrames - 20 && animationCompleted) {
+          setAnimationCompleted(false);
+          onAnimationReset?.();
+        }
+      }
+
       touchStartY = touchY;
     };
-    
-    const handleTouchEnd = () => {
-      // Hide scroll arrow on first interaction
-      if (showScrollArrow) {
-        setShowScrollArrow(false);
-      }
-      
-      // Process accumulated touch distance
-      const threshold = 80; // pixels per step for touch
-      const stepChange = Math.round(touchAccumulated / threshold);
-      const maxStepJump = 2;
-      const clampedStepChange = Math.max(-maxStepJump, Math.min(maxStepJump, stepChange));
-      
-      if (clampedStepChange !== 0) {
-        snapToStep(currentStep + clampedStepChange);
-      }
-      
-      touchAccumulated = 0;
-    };
 
+    // Add event listeners to the hero element instead of window
     heroElement.addEventListener("wheel", handleWheel, { passive: false });
     heroElement.addEventListener("touchstart", handleTouchStart, { passive: true });
     heroElement.addEventListener("touchmove", handleTouchMove, { passive: false });
-    heroElement.addEventListener("touchend", handleTouchEnd, { passive: true });
 
     return () => {
       heroElement.removeEventListener("wheel", handleWheel);
       heroElement.removeEventListener("touchstart", handleTouchStart);
       heroElement.removeEventListener("touchmove", handleTouchMove);
-      heroElement.removeEventListener("touchend", handleTouchEnd);
-      
-      if (debounceTimer.current) {
-        clearTimeout(debounceTimer.current);
-      }
     };
-  }, [currentStep, animationCompleted, onAnimationComplete, onAnimationReset, showScrollArrow]);
+  }, [animationCompleted, onAnimationComplete, onAnimationReset, showScrollArrow]);
 
   return (
     <motion.div
@@ -191,7 +175,7 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
             animationData={animationData}
             loop={false}
             autoplay={false}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             data-testid="lottie-animation"
           />
         ) : (
