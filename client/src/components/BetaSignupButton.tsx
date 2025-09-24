@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ComingSoonSvg from '@assets/Coming soon.svg';
+import ComingSoonDesktopSvg from '@assets/Coming-Soon-Desktop.svg';
 import ComingSoonMobileSvg from '@assets/Coming-soon-marketing-mobile.svg';
 
 interface BetaSignupButtonProps {
@@ -19,7 +19,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
   };
 
   // Choose appropriate SVG based on device
-  const comingSoonImage = isMobile() ? ComingSoonMobileSvg : ComingSoonSvg;
+  const comingSoonImage = isMobile() ? ComingSoonMobileSvg : ComingSoonDesktopSvg;
 
   return (
     <motion.div
