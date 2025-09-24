@@ -48,11 +48,12 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
     }
     
     if (newSection !== currentSection) {
-      const currentFrame = lottieRef.current.animationItem?.currentFrame || 0;
+      // Use current section's frame as start point, target section's frame as end point
+      const startFrame = Math.max(minFrame, sections[currentSection]);
       const targetFrame = Math.max(minFrame, sections[newSection]);
       
-      // Animate from current frame to target frame
-      lottieRef.current.playSegments([Math.round(currentFrame), Math.round(targetFrame)], true);
+      // Animate from current section to target section
+      lottieRef.current.playSegments([Math.round(startFrame), Math.round(targetFrame)], true);
       setCurrentSection(newSection);
       
       // Show coming soon section at final section
