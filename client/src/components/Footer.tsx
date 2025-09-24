@@ -15,7 +15,7 @@ export default function Footer() {
       transition={{ duration: 0.6, delay: 0.3 }}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-row justify-between items-center gap-2 md:gap-0">
+        <div className="w-full flex flex-row justify-between items-center gap-2 md:gap-0">
           {/* Footer Links */}
           <nav className="flex justify-start gap-3 md:gap-6">
             {footerLinks.map((link) => (
