@@ -183,7 +183,13 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
             loop={false}
             autoplay={false}
             rendererSettings={{ preserveAspectRatio: 'xMidYMid slice' }}
-            className="absolute inset-0 w-full h-full"
+            className="absolute inset-0 w-full h-full object-cover md:object-contain"
+            style={{
+              width: '100%',
+              height: '100%',
+              minWidth: '100vw',
+              minHeight: '100vh'
+            }}
             data-testid="lottie-animation"
           />
         ) : (
