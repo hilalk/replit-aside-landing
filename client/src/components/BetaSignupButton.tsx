@@ -49,7 +49,10 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       />
       
       {/* Content overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ zIndex: 2 }}>
+      <div className={`absolute inset-0 flex flex-col items-center ${isMobile() ? 'justify-center' : 'justify-center'}`} style={{ 
+        zIndex: 2,
+        paddingTop: isMobile() ? '100px' : '0'
+      }}>
         <div className="text-center mb-8 max-w-md px-6" style={{ pointerEvents: 'auto' }}>
           <p 
             className="text-white text-lg leading-relaxed"

@@ -242,8 +242,8 @@ export default function LottieHero({ onAnimationComplete, onAnimationReset }: Lo
         </motion.div>
       )}
       
-      {/* Mobile Floating Navigation Button */}
-      {showFloatingButton && isMobile() && (
+      {/* Mobile Floating Navigation Button - Hide when Coming Soon is shown */}
+      {showFloatingButton && isMobile() && !animationCompleted && (
         <motion.button
           className="fixed bottom-20 right-6 w-12 h-12 rounded-full flex items-center justify-center z-[70] shadow-lg"
           style={{
