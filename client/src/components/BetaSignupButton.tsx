@@ -66,14 +66,13 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       }}
     >
       {/* Content overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ 
+      <div className="absolute inset-0 flex flex-col items-center" style={{ 
         zIndex: 2,
-        paddingTop: isMobile ? '60px' : '100px',
         paddingBottom: '60px'
       }}>
         {/* Lottie Animation */}
         {animationData && (
-          <div className={`w-full ${isMobile ? 'max-w-full px-4' : 'max-w-4xl'} mb-8`} style={{ pointerEvents: 'none' }}>
+          <div className={`w-full ${isMobile ? 'px-4' : ''} mb-8`} style={{ pointerEvents: 'none' }}>
             <Lottie 
               animationData={animationData}
               loop={true}
