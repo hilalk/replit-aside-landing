@@ -72,7 +72,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
       }}>
         {/* Lottie Animation */}
         {animationData && (
-          <div className="w-full mb-8" style={{ pointerEvents: 'none' }}>
+          <div className="w-full mb-8 lottie-hero-container" style={{ pointerEvents: 'none' }}>
             <Lottie 
               animationData={animationData}
               loop={true}

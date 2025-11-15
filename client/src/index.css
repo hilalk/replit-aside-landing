@@ -325,4 +325,27 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+
+  /* Responsive Lottie height constraints for small screens */
+  /* Ensures signup content (text + button) is always visible on small viewports */
+  @media (max-height: 700px) {
+    .lottie-hero-container {
+      max-height: 45vh;
+      overflow: hidden;
+    }
+  }
+
+  @media (max-height: 600px) {
+    .lottie-hero-container {
+      max-height: 40vh;
+      overflow: hidden;
+    }
+  }
+
+  @media (max-height: 500px) {
+    .lottie-hero-container {
+      max-height: 35vh;
+      overflow: hidden;
+    }
+  }
 }
