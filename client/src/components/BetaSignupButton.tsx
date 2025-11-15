@@ -78,8 +78,10 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
             style={{ 
               pointerEvents: 'none',
               height: 'calc((100vh - var(--footer-height)) * 0.6667)',
+              minHeight: '200px',
               overflow: 'hidden'
             }}
+            data-testid="container-lottie"
           >
             <Lottie 
               animationData={animationData}
@@ -100,8 +102,10 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
           className="w-full flex flex-col items-center justify-center px-6"
           style={{ 
             height: 'calc((100vh - var(--footer-height)) * 0.3333)',
+            minHeight: '150px',
             pointerEvents: 'auto'
           }}
+          data-testid="container-content"
         >
           {/* Beta signup text */}
           <div className={`text-center mb-6 ${isMobile ? 'max-w-md' : 'max-w-2xl'}`}>
