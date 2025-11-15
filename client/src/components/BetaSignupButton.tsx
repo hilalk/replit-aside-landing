@@ -76,20 +76,19 @@ export default function BetaSignupButton({
         duration: 0.8,
       }}
     >
-      {/* Curtain SVG - Outermost Layer */}
-      <img
-        src="/curtain.svg"
-        alt=""
-        className="absolute top-0 left-0 w-full"
-        style={{
-          zIndex: 9999,
-          pointerEvents: "none",
-          maxHeight: "80px",
-          height: "80px",
-          objectFit: "fill",
-        }}
-        data-testid="img-curtain"
-      />
+      {/* Curtain SVG - Mobile Only - Outermost Layer */}
+      {isMobile && (
+        <img
+          src="/curtain.svg"
+          alt=""
+          className="absolute top-0 left-0 w-full"
+          style={{
+            zIndex: 9999,
+            pointerEvents: "none",
+          }}
+          data-testid="img-curtain"
+        />
+      )}
 
       {/* Proportional Layout: 2/3 for Lottie, 1/3 for content */}
       <div
