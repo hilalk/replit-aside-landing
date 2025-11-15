@@ -107,7 +107,7 @@ export default function BetaSignupButton({
               height: "calc((100vh - var(--footer-height)) * 0.6667)",
               minHeight: "200px",
               overflow: "hidden",
-              backgroundColor: "#8E5CE1",
+              backgroundColor: isMobile ? "transparent" : "#000064",
             }}
             data-testid="container-lottie"
           >
