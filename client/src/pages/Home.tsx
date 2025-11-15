@@ -1,20 +1,10 @@
 import { useState } from 'react';
-import LottieHero from '@/components/LottieHero';
 import BetaSignupButton from '@/components/BetaSignupButton';
 import BetaSignupModal from '@/components/BetaSignupModal';
 import Footer from '@/components/Footer';
 
 export default function Home() {
-  const [showSignupButton, setShowSignupButton] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleAnimationComplete = () => {
-    setShowSignupButton(true);
-  };
-
-  const handleAnimationReset = () => {
-    setShowSignupButton(false);
-  };
 
   const handleSignupClick = () => {
     setIsModalOpen(true);
@@ -41,15 +31,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#1A2071] text-white overflow-hidden">
-      {/* Full Screen Sticky Lottie */}
-      <LottieHero 
-        onAnimationComplete={handleAnimationComplete} 
-        onAnimationReset={handleAnimationReset}
-      />
-
-      {/* Beta Signup Button */}
+      {/* Beta Signup Button - Always Visible */}
       <BetaSignupButton 
-        isVisible={showSignupButton} 
+        isVisible={true} 
         onClick={handleSignupClick} 
       />
 
