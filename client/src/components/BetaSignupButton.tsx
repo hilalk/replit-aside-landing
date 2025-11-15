@@ -84,6 +84,7 @@ export default function BetaSignupButton({
         style={{
           zIndex: 9999,
           pointerEvents: "none",
+          maxHeight: "80px",
         }}
         data-testid="img-curtain"
       />
