@@ -79,7 +79,8 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
               pointerEvents: 'none',
               height: 'calc((100vh - var(--footer-height)) * 0.6667)',
               minHeight: '200px',
-              overflow: 'hidden'
+              overflow: 'hidden',
+              backgroundColor: '#000064'
             }}
             data-testid="container-lottie"
           >
