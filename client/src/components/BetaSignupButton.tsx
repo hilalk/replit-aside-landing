@@ -1,7 +1,7 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ComingSoonDesktopSvg from '@assets/Coming-Soon-Desktop.svg';
-import ComingSoonMobileSvg from '@assets/Coming-soon-marketing-mobile.svg';
+import Lottie from 'lottie-react';
 
 interface BetaSignupButtonProps {
   isVisible: boolean;
@@ -9,17 +9,45 @@ interface BetaSignupButtonProps {
 }
 
 export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButtonProps) {
+  const [animationData, setAnimationData] = useState<any>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    // Detect if mobile device
+    const checkMobile = () => {
+      return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    };
+
+    const updateAnimation = async () => {
+      const mobile = checkMobile();
+      setIsMobile(mobile);
+      
+      // Load appropriate Lottie animation based on device
+      const animationFile = mobile ? '/v2-mobile.json' : '/v2-desktop.json';
+      
+      try {
+        const response = await fetch(animationFile);
+        const data = await response.json();
+        setAnimationData(data);
+      } catch (error) {
+        console.error('Error loading Lottie animation:', error);
+      }
+    };
+
+    updateAnimation();
+
+    // Update on resize
+    const handleResize = () => {
+      updateAnimation();
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   if (!isVisible) {
     return null;
   }
-
-  // Detect if mobile device
-  const isMobile = () => {
-    return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  };
-
-  // Choose appropriate SVG based on device
-  const comingSoonImage = isMobile() ? ComingSoonMobileSvg : ComingSoonDesktopSvg;
 
   return (
     <motion.div
@@ -37,23 +65,30 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
         duration: 0.8
       }}
     >
-      {/* Full bleed background SVG */}
-      <img 
-        src={comingSoonImage} 
-        alt="Coming Soon" 
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{
-          zIndex: 1
-        }}
-        data-testid="img-coming-soon"
-      />
-      
       {/* Content overlay */}
-      <div className={`absolute inset-0 flex flex-col items-center ${isMobile() ? 'justify-center' : 'justify-center'}`} style={{ 
+      <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ 
         zIndex: 2,
-        paddingTop: isMobile() ? '100px' : '220px'
+        paddingTop: isMobile ? '60px' : '100px',
+        paddingBottom: '60px'
       }}>
-        <div className={`text-center mb-8 px-6 ${isMobile() ? 'max-w-md' : 'max-w-2xl'}`} style={{ pointerEvents: 'auto' }}>
+        {/* Lottie Animation */}
+        {animationData && (
+          <div className={`w-full ${isMobile ? 'max-w-full px-4' : 'max-w-4xl'} mb-8`} style={{ pointerEvents: 'none' }}>
+            <Lottie 
+              animationData={animationData}
+              loop={true}
+              autoplay={true}
+              style={{
+                width: '100%',
+                height: 'auto'
+              }}
+              data-testid="lottie-v2-animation"
+            />
+          </div>
+        )}
+
+        {/* Beta signup text */}
+        <div className={`text-center mb-8 px-6 ${isMobile ? 'max-w-md' : 'max-w-2xl'}`} style={{ pointerEvents: 'auto' }}>
           <p 
             className="text-white text-lg leading-relaxed"
             style={{
