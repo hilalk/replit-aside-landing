@@ -100,7 +100,7 @@ export default function BetaSignupButton({ isVisible, onClick }: BetaSignupButto
             }}
             data-testid="text-beta-description"
           >
-            Join the Aside Beta and get free, early access to all features, and help shape the app with your feedback before the official launch.
+            Join the Aside Beta, get free, early access to all features, and help shape it before the official launch.
           </p>
         </div>
         
